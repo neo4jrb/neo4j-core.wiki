@@ -1,12 +1,12 @@
 # About
-Neon is fast, minimal ruby binding for the neo4j-core api. It provides a simple api to manipulate a Neo4J database instance hosted on a server or running as an embedded instance.
+Neon is fast, minimal ruby binding for the neo4j. It provides a simple api to manipulate a Neo4J database instance hosted on a server or running as an embedded instance.
 
 # Usage
 ## Creating Sessions
 You start a session with a Neo4J database by creating a session. You can create a session with a REST server or an Embedded instance as follows :-
 ### REST session
 ```ruby
-session = Session::Rest.new(url, options)
+session = Neo4j::Session::Rest.new(url, options)
 ```
 
 * `url` defaults to http://localhost:7474
