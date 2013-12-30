@@ -288,8 +288,8 @@ ensure
 end
 
 # Run a quick transaction. This fires a new transaction in a new thread.
-# t is the transaction. You can call success or failure on it. Don't call close as it will throw an exception later.
-# An optional session can be passed to run the transaction on. Defaults to current session.
+# t is the transaction. You can call success or failure on it. Don't call close as it will throw
+# an exception later. An optional session can be passed to run the transaction on. Defaults to current session.
 Transaction.run(optional_session) do |t|
   # Do some graph operations.
   # If you do something here that does not pertain to the session that t belongs to then it will
