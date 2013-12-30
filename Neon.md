@@ -60,10 +60,10 @@ stopped? = session.stop
 # Check if a session has been started i.e. is it running?
 running? = session.running?
 
-# All instance method calls are also available on Session and are called on the current session
+# All instance method calls are also available on Session and are called on the current session e.g.
 started? = Neon::Session.start
 stopped? = Neon::Session.stop
-running? = Neon::Session.running?
+running? = Neon::Session.running? # and others
 
 # Location of the database
 session.location
@@ -78,6 +78,53 @@ You can disable auto_tx in which case all operations will need to be wrapped ins
 session.auto_tx # Defaults to true
 session.auto_tx = false
 Neon::Session.auto_tx = false # Disable auto transaction on the current session
+```
+
+## Property Container
+Both nodes and relationships are property containers and respond in exactly the same way to the following interface :-
+```ruby
+# ================================================================
+# Property Container
+# These methods are available on Neon::Node and Neon::Relationship
+# with the same signature and behaviour.
+# ================================================================
+
+# Get a container's session
+session = container.session
+
+# Get a single key
+value = container[:key] # Returns the value
+
+# Get one or more properties
+value1, value2 = container[:key1, :key2]
+values = container[:key1, :key2] # Returns an array on a query of multiple propeties
+
+# Non existing properties return nil
+value = container[:invalid_key]
+value, nil_value = container[:key, :invalid_key]
+# The last argument can be a hash. If it is provided then you can specify a default value
+# instead of nil for non exisitng keys.
+value, hello_world = container[:key, :invalid_key] default: 'hello world'
+
+# Set one or more properties
+container[:key1, :key2] = value1, value2
+container[:key1, :key2] = values # an array
+
+container[:invalid_key] = value # Creates a key :invalid_key and sets it to value
+container[nil] = value # Calls #to_s on every key. If multiple properties resolve to same name
+# then the last value
+# is used.
+
+container[valid_key] = invalid_value # anything besides String, Symbol, Numeric, true, false or an
+#array of these (all objects of the same type) is going to throw an exception InvalidValueError.
+# There is an exception to this where setting a key to nil deletes it. Setting a non existing
+# key to nil does nothing.
+
+# Get all keys
+keys = container.keys
+
+# Check if a key exists
+container.key?('a key') # Returns true or false on the basis of wether 'a key' exists or not
 ```
 
 ## Creating Nodes
@@ -98,29 +145,29 @@ All of these arguments can be used in any combination as long as the order remai
 node = Neon::Node.new
 
 # A node with attributes in the current session and no labels
-node = Neon::Node.new name: :name, email: :email
+node = Neon::Node.new(name: :name, email: :email)
 
 # A node with attributes in the given session
-node = Neon::Node.new {name: :name}, another_session
+node = Neon::Node.new({name: :name}, another_session)
 
 # A node with attributes and labels in the current session
-node = Neon::Node.new {name: :name, sex: 'male'}, :User, :Man
-node = Neon::Node.new {name: :name, sex: 'male'}, [:User, :Man]
+node = Neon::Node.new({name: :name, sex: 'male'}, :User, :Man)
+node = Neon::Node.new({name: :name, sex: 'male'}, [:User, :Man])
 
 # A node with attributes and labels in the given session
-node = Neon::Node.new {name: :name, sex: 'male'}, :User, :Man, another_session
-node = Neon::Node.new {name: :name, sex: 'male'}, [:User, :Man], another_session
+node = Neon::Node.new({name: :name, sex: 'male'}, :User, :Man, another_session)
+node = Neon::Node.new({name: :name, sex: 'male'}, [:User, :Man], another_session)
 
 # An empty node in the given session
 node = Neon::Node.new another_session
 
 # A node with labels in the current session
-node = Neon::Node.new :User
-node = Neon::Node.new [:User]
+node = Neon::Node.new(:User)
+node = Neon::Node.new([:User])
 
 # A node with labels in the given session
-node = Neon::Node.new :User, another_session
-node = Neon::Node.new [:User], another_session
+node = Neon::Node.new(:User, another_session)
+node = Neon::Node.new([:User], another_session)
 ```
 
 ### Loading Nodes
@@ -132,54 +179,11 @@ same_node = Neon::Node.load(node.id)
 invalid_node = Neon::Node.load(:non_existent_id)
 ```
 
-### Using Nodes
+## Using Nodes
 Node instances have a well defined api to work with which is uniform irrespective of the underlying session.
 ```ruby
 # Get a node's id
 id = node.id
-
-# Get a node's session
-session = node.session
-
-# =======================================================
-# Property Container
-# These methods are also available on Neon::Relationship
-# with the same signature and behaviour
-# =======================================================
-
-# Get a single key
-value = node[:key] # Returns the value
-
-# Get one or more properties
-value1, value2 = node[:key1, :key2]
-values = node[:key1, :key2] # Returns an array on a query of multiple propeties
-
-# Non existing properties return nil
-value = node[:invalid_key]
-value, nil_value = node[:key, :invalid_key]
-# The last argument can be a hash. If it is provided then you can specify a default value
-# instead of nil for non exisitng keys.
-value, hello_world = node[:key, :invalid_key] default: 'hello world'
-
-# Set one or more properties
-node[:key1, :key2] = value1, value2
-node[:key1, :key2] = values # an array
-
-node[:invalid_key] = value # Creates a key :invalid_key and sets it to value
-node[nil] = value # Calls #to_s on every key. If multiple properties resolve to same name
-# then the last value
-# is used.
-
-node[valid_key] = invalid_key # anything besides String, Symbol, Numeric, true, false or an
-#array of these (all objects of the same type) is going to throw an exception InvalidValueError.
-# There is an exception to this where setting a key to nil deletes it. Setting a non existing
-# key to nil does nothing.
-
-# Get all keys
-keys = node.keys
-
-# Check if a key exists
-node.key?('a key') # Returns true or false on the basis of wether 'a key' exists or not
 
 # ==============
 # Node methods
@@ -190,43 +194,109 @@ node.labels # => ['label', 'User', 'Programmer']
 
 # Add one or more labels
 # Labels can be anything that responds to #to_s
-node.add_labels :Runner, :Biker
-node.add_labels [:Runner, :Biker]
+node.add_labels(:runner, :biker)
+node.add_labels([:runner, biker])
 
 # Remove one or more labels
-node.remove_labels :Runner, :Biker
-node.remove_labels [:Runner, :Biker]
+node.remove_labels(:runner, :biker)
+node.remove_labels([:runner, :biker])
 
 # Check if a node has a label
-node.label? :Runner # => returns true or false
+node.label?(:Runner) # => returns true or false
 
 # Create a relationship to another node
-node.create_rel_to another_node, :RELATIONSHIP_TYPE
+node.create_rel_to(another_node, :RELATIONSHIP_TYPE)
 # If both node and another_node do not have the same database location then it throws a CrossSessionError
 
 # Get all relationships
 node.rels
 
 # Get all relationships in a particular direction
-node.rels(:incoming)
-node.rels(:outgoing)
+node.rels(dir: :incoming)
+node.rels(dir: :outgoing)
+
+# Get relationships to nodes with particular labels
+node.rels(labels: [:friend, :jusband])
 
 # Get relationships of a particular type by passing a options hash with type key. 
 # It can be anything that responds to #to_s
 # Both directions
-node.rels type: :RELATIONSHIP_TYPE
-node.rels type: [:RELATIONSHIP_TYPE, :ANOTHER_RELATIONSHIP_TYPE]
-# Incoming
-node.rels :incoming, type: [:RELATIONSHIP_TYPE, :ANOTHER_RELATIONSHIP_TYPE]
-# Outgoing
-node.rels :outgoing, type: [:RELATIONSHIP_TYPE, :ANOTHER_RELATIONSHIP_TYPE]
+node.rels(type: relationship_type) # a variable that responds to #to_s. The response to #to_s is used
+node.rels(type: [:relationship_type, :another_relationship_type])
+# Get relationships between two nodes
+node.rels(between: another_node)
+# You can mix and match various options to create filters.
 
 # Get a single relationship if it exists or nil
-node.rels :incoming, type: [:RELATIONSHIP_TYPE, :ANOTHER_RELATIONSHIP_TYPE], single: true
+node.rel(:incoming, type: [:RELATIONSHIP_TYPE, :ANOTHER_RELATIONSHIP_TYPE])
 
 # Check if a node has a particular relationship
 node.rel? # Any relationships?
-node.rel? :incoming or node.rel? :outgoing # Any incoming or outgoing relationships
-node.rel? type: :RELATIONSHIP_TYPE # => true or false
-node.rel? :incoming, type: :RELATIONSHIP_TYPE # => true or false
+node.rel?(dir: :incoming) or node.rel?(:outgoing) # Any incoming or outgoing relationships
+node.rel?(type: :RELATIONSHIP_TYPE) # => true or false
+node.rel?(dir: :incoming, type: :RELATIONSHIP_TYPE) # => true or false
+
+# Delete a node if it has no relationships
+node.delete # => return true or false if node was deleted
+
+# Delete a node and it's relationships
+node.destroy # => return true or false if node was destroyed or not
+```
+
+## Relationships
+### Creating Relationships
+Relationships are created in context to a node as specified in the node api.
+You can load relationships the same way as nodes.
+
+### Using relationships
+Relationships are property containers and therefore responds to all methods that node does under the property container section
+```ruby
+# Get the nodes
+start_node, end_node = rel.nodes # => A 2 element array
+
+# Get start node
+rel.start
+
+# Get end node
+rel.end
+
+# Get the other node or nil if the supplied node is not part of the relationship
+rel.other(node)
+
+# Get the type of a node. This is a object that responds to #to_s
+rel.type
+
+# Check if the relationship is of a particular type. Type can be anything that responds to #to_s
+rel.type?(a_type)
+```
+
+## Transactions
+Besides support for auto transactions, one can run transaction explicitly. Beginning a transaction turns off auto_tx until the end of the transaction. At the end auto_tx is restored to it's original status. You can run at most one transaction per thread.
+```ruby
+# Begin a transaction. If a transaction is already on then it is returned.
+# Run them in a begin-rescue block since they might throw an exception
+tx = session.begin_tx
+begin
+  # Do some graph operations
+  tx.failure # mark transaction for failure. Marked by default
+rescue Exception => e
+  # handle execption
+else
+  tx.success # mark transaction for success if no exception occured
+ensure
+  tx.close # commit or rollback on the basis of wether tx was marked for success or failure
+end
+
+# Run a quick transaction. This fires a new transaction in a new thread.
+# t is the transaction. You can call success or failure on it. Don't call close as it will throw an exception later.
+# An optional session can be passed to run the transaction on. Defaults to current session.
+Transaction.run(optional_session) do |t|
+  # Do some graph operations.
+  # If you do something here that does not pertain to the session that t belongs to then it will
+  # not be a part of the transaction
+end
+
+# t is marked for success by default. This allows you run quick one method calls like
+# The result of the block is returned.
+result = Transaction.run { do_something_graphy }
 ```
