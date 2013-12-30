@@ -194,8 +194,8 @@ node.add_labels :Runner, :Biker
 node.add_labels [:Runner, :Biker]
 
 # Remove one or more labels
-node.add_labels :Runner, :Biker
-node.add_labels [:Runner, :Biker]
+node.remove_labels :Runner, :Biker
+node.remove_labels [:Runner, :Biker]
 
 # Check if a node has a label
 node.label? :Runner # => returns true or false
