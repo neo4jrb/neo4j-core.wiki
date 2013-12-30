@@ -55,14 +55,14 @@ Irrespective of the underlying session, you can use a common api there onwards i
 started? = session.start
 
 # Stop a session
-stopped? = session.stop
+closed? = session.close
 
 # Check if a session has been started i.e. is it running?
 running? = session.running?
 
 # All instance method calls are also available on Session and are called on the current session e.g.
 started? = Neon::Session.start
-stopped? = Neon::Session.stop
+close? = Neon::Session.close
 running? = Neon::Session.running? # and others
 
 # Location of the database
