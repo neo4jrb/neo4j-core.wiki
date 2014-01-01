@@ -1,5 +1,5 @@
 # About
-Neon is fast, minimal ruby binding for the neo4j. It provides a simple api to manipulate a Neo4J database instance hosted on a server or running as an embedded instance.
+Neon is fast, minimal ruby binding for the Neo4j graph database. It provides a simple api to manipulate a Neo4J database instance hosted on a server or running as an embedded instance.
 
 # Usage
 ## Creating Sessions
