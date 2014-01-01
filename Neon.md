@@ -300,3 +300,129 @@ end
 # The result of the block is returned.
 result = Transaction.run { do_something_graphy }
 ```
+
+## Indexes
+Indexes can be set upon nodes as well as relationships using legacy indexing.
+### Node Indexes
+Legacy indexing on nodes can be performed as following :-
+#### Fetch all node indexes
+```ruby
+# An array of indexes
+indexes = Neon::Node.indexes
+```
+
+#### Check if an index exists
+```ruby
+index_exists? = Neon::Node.index?("User")
+```
+
+#### Create an index
+```ruby
+# Default type is exact and provider is lucene
+index = Neon::Node.create_index("User", :exact, :lucene)
+```
+
+#### Get a node from an index
+```ruby
+# Exact match
+hits = user_index.get(key, value) # hits is an enumerable
+
+# Get a single node if it exists or nil
+node_or_nil = hits.single
+
+# Use lucene queries
+hits = user_index.query(key, query)
+
+hits = user_index.query(query)
+```
+
+#### Add a node to an index
+```ruby
+user_index.add(node, :email, node[:email])
+```
+
+#### Remove a node from an index
+```ruby
+# Remove a node from user index for the given key-value pair
+user_index.remove(node, :email, node[:email])
+
+# Remove a node from user index for the given key
+user_index.remove(node, :email)
+
+# Remove a node from user index
+user_index.remove(node)
+```
+
+#### Delete an index
+```ruby
+user_index.delete
+
+# Get the score(number of hits) of the most recently fetched node
+sore = hits.score
+```
+
+#### Auto Indexing
+```ruby
+# Get the auto index
+auto_index = Neon::Node.index
+
+# Enable the auto_index
+auto_index.status = true
+
+# Disable the auto_index
+auto_index.status = false
+
+# Add a property to the auto index
+auto_index.add_property(property)
+
+# Remove a property to the auto index
+auto_index.remove_property(property)
+
+# Get nodes with a key-value pair
+hits = auto_index.get(key, value)
+
+# Query nodes
+hits = auto_index.query(query)
+```
+
+### Relationship Indexes
+Exactly same api as nodes
+### Schema Indexes
+This is the preferred way of indexing in Neo4J 2.0. Schema indexes are associated with labels on nodes only and not relationships.
+#### Create an index on a label and properties
+```ruby
+Neon::Node.create_index_on(:Person, property1, property2)
+```
+
+#### Find nodes from a schema index
+```ruby
+# options is a hash of key-value pairs. All nodes matching all values for the given keys are returned.
+hits = Neon::Node.index_for(:Person, options)
+```
+
+#### Delete an index on a label with properties
+```ruby
+Neon::Node.delete_index_on(:Person, property1, propert2)
+```
+
+#### Add a unique contraint to a label
+```ruby
+# constraint is :unique by default and as not other contraint is supported right now
+# we do not take a contraint argument. This makes our api backwards compatible
+Neon::Node.create_contraint_on(:Person, property1, propert2)
+```
+
+#### Drop a unique contraint on a label
+```ruby
+Neon::Node.drop_contraint_on(:Person, property1, propert2)
+```
+
+There is a shorthand to creating a unique node
+#### Create a unique node
+```ruby
+# arguments are the same as Neon::Node.new
+unique_ndoe = Neon::Node.uniq(arguments)
+```
+
+## Traversal
+TODO
