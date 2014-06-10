@@ -10,7 +10,9 @@ A fresh query object will represent an empty query string
 Execute a query with
 
     session.query(Query.new)
+
 or
+
     Query.new.query(session)
 
 
