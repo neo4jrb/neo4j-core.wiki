@@ -79,6 +79,10 @@ Works the same as CREATE except for on_create and on_match
 
 Other Notes
 
+You can return the cypher query string by calling #to_cypher
+
+    Query.new.match(:Person).to_cypher # => "MATCH (:Person)"
+
 A parser option can be passed to Query initialization to set the parser version per-query
 
     Query.new(parser: 1.9) # CYPHER 1.9
