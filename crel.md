@@ -1,3 +1,4 @@
+**_ATTENTION: THIS IS A PROPOSED API WHICH IS NOT YET IMPLEMENTED_**
 
 Crel is an API for building [http://www.neo4j.org/learn/cypher](Cypher) queries.  Heavily inspired by the [http://github.com/rails/arel](arel) gem, crel provides a Query class which represents a single cypher query.  Using a crel Query object you can execute the query, generate a cypher query string, or build a new Query object with an addition/modification.
 
