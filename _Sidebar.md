@@ -1,5 +1,6 @@
 # Introduction
 * [[Introduction]]
+
 # Api
 * [[Session]]
 * [[Label/Index]]
@@ -7,5 +8,6 @@
 * [[Node]]
 * [[Queries]]
 * [[Transaction]]
+
 # Contribute
 * [[Design]]
