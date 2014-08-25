@@ -1,6 +1,3 @@
-# Introduction
-* [[Introduction]]
-
 # Api
 * [[Session]]
 * [[Label/Index]]
