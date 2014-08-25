@@ -32,4 +32,7 @@ end
 
 ### Notice
 
-There are some limitations when using the Neo4j Server. It is not possible to use the query api inside a transaction using the neo4j server. Also, simple operations like `Neo4j::Node#rels` will also not work since it requires a neo4j cypher query. However, simple queries returning properties will work inside a transaction for the Neo4j server. There are no limitations using the neo4j embedded database.
+### Limitations
+
+* The query api (example `Neo4j::Session.query`, `Person.where`, or `a_person.friends`) can only return properties because limitations in the Neo4j Server Rest API (this works in the embedded db).
+* Transactions are thread confined and can be nested as ["flat nested transactions"](http://docs.neo4j.org/chunked/milestone/transactions-interaction.html)
