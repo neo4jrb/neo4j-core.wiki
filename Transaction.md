@@ -25,4 +25,4 @@ end
 
 **Notice**
 
-There are some limitation when using the Neo4j Server. It is not possible to use the query api inside a transaction using the neo4j server. Also, simple operations like `Neo4j::Node#rels` will also not work since it requires a neo4j cypher query. However, simple queries returning properties will work inside a transaction for the Neo4j server. There are no limitations using the neo4j embedded database.
+There are some limitations when using the Neo4j Server. It is not possible to use the query api inside a transaction using the neo4j server. Also, simple operations like `Neo4j::Node#rels` will also not work since it requires a neo4j cypher query. However, simple queries returning properties will work inside a transaction for the Neo4j server. There are no limitations using the neo4j embedded database.
