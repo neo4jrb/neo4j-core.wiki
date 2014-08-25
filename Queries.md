@@ -1,4 +1,9 @@
-Full documentation, see [Neo4j::Session#query](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Session#query-instance_method) or RSpecs.
+### API
+
+* [Neo4j::Query](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html)
+* [Neo4j::Session#query](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Session#query-instance_method)
+
+### Examples
 
 Examples using queries as strings:
 

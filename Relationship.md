@@ -1,5 +1,14 @@
 ## Relationship
 
+
+### API
+
+[Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Relationship.html)
+
+
+### Examples
+
+
 How to create a relationship between node n1 and node n2 with one property
 
 ```ruby

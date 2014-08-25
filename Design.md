@@ -3,8 +3,6 @@
 All method prefixed with `_` gives direct access to the java layer/rest layer.
 Notice, the database starts with auto commit by default.
 
-No state is cached in the neo4j-core (e.g. neo4j properties).
-
 The public `Neo4j::Node` classes is abstract and provides a common API/docs for both the embedded and
   neo4j server.
 

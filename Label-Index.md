@@ -1,5 +1,13 @@
 ## Label and Index Support
 
+
+### API
+
+[Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Label.html)
+
+### Examples
+
+
 Create a node with an label `person` and one property
 ```ruby
 Neo4j::Node.create({name: 'kalle'}, :person)

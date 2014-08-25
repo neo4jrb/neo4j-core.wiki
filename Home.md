@@ -56,13 +56,12 @@ No need to start the server since it is embedded.
 ## Neo4j-core API, v3.0
 
 ### API Documentation
-
-* [Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Node)
-* [Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Relationship)
-* [Neo4j::Session](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Session)
-* [Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Label)
-* [Neo4j::Transaction](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Transaction)
-* [Neo4j::Query](Neo4j/Query.html)
+* [Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Node.html)
+* [Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Relationship.html)
+* [Neo4j::Session](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Session.html)
+* [Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Label.html)
+* [Neo4j::Transaction](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
+* [Neo4j::Query](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html)
 
 See also [Neo4j Docs](http://docs.neo4j.org/)
 

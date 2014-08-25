@@ -1,5 +1,13 @@
 ## Creating Nodes
 
+### API
+
+
+[Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Node.html)
+
+
+### Examples
+
 Example, create a node with one property (`name` = `andreas`) with two labels `red` and `green`
 
 ```ruby

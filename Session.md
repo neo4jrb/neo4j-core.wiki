@@ -1,5 +1,11 @@
 ## Database Session
 
+### API
+
+* [Neo4j::Session](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Session.html)
+
+### Embedded or Server sessions
+
 There are currently two available types of session, one for connecting to a neo4j server
 and one for connecting to the embedded Neo4j database (which requires JRuby).
 
