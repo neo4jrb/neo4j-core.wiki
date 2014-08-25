@@ -30,9 +30,7 @@ end
 
 ```
 
-### Notice
-
 ### Limitations
 
-* The query api (example `Neo4j::Session.query`, `Person.where`, or `a_person.friends`) can only return properties because limitations in the Neo4j Server Rest API (this works in the embedded db).
+* The query api (example `Neo4j::Session.query`, `Person.where`, or `a_person.friends`) can only return properties because limitations in the Neo4j Server Rest API. However, this works in the embedded db.
 * Transactions are thread confined and can be nested as ["flat nested transactions"](http://docs.neo4j.org/chunked/milestone/transactions-interaction.html)
