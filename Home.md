@@ -57,11 +57,11 @@ No need to start the server since it is embedded.
 
 ### API Documentation
 
-* [Neo4j::Node](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Node)
-* [Neo4j::Relationship](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Relationship)
-* [Neo4j::Session](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Session)
-* [Neo4j::Label](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Label)
-* [Neo4j::Transaction](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Transaction)
+* [Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Node)
+* [Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Relationship)
+* [Neo4j::Session](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Session)
+* [Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Label)
+* [Neo4j::Transaction](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Transaction)
 * [Neo4j::Query](Neo4j/Query.html)
 
 See also [Neo4j Docs](http://docs.neo4j.org/)

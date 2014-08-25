@@ -1,4 +1,4 @@
-Full documentation, see [Neo4j::Session#query](http://www.rubydoc.info/github/andreasronge/neo4j-core/Neo4j/Session#query-instance_method) or RSpecs.
+Full documentation, see [Neo4j::Session#query](http://andreasronge.github.io/neo4j-core/doc/neo4j-core/Neo4j/Session#query-instance_method) or RSpecs.
 
 Examples using queries as strings:
 
