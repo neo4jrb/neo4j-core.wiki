@@ -26,6 +26,10 @@ This is implemented something like this:
 
 Both implementation use the same E2E specs.
 
+## How to update YARD docs
+
+* Run the `rake yard` task in the `gh-pages` branch and make a pull request in order to update the online YARD docs.
+
 
 ## Testing
 
