@@ -6,17 +6,14 @@
 
 ### Cypher DSL API
 
-* [`query.break`]http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#break-instance_method
+* [`query.break`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#break-instance_method)
 * [`query.create`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#create-instance_method)
 * [`query.delete`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#delete-instance_method)
 * [`query.exec`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#exec-instance_method)
 * [`query.match`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#match-instance_method)
 * [`query.on_create_set`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#on_create_set-instance_method)
 * [`query.on_match_set`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#on_match_set-instance_method)
-
-
 * [`query.optional_match`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#optional_match-instance_method)
-
 * [`query.order_by`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#order_by-instance_method)
 * [`query.params`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#params-instance_method)
 * [`query.pluck`](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html#pluck-instance_method)
