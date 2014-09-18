@@ -53,6 +53,22 @@ The Gemfile contains references to Neo4j Java libraries. Nothing is needed to be
 The embedded database is only accessible from JRuby (unlike the Neo4j Server).
 No need to start the server since it is embedded.
 
+### Neo4j Embedded HA
+
+Make sure you require the neo4j-embedded gem.
+Then
+
+```ruby
+
+require 'neo4j-embedded/embedded_has_session'
+
+session = Neo4j:Session.open(:ha_db, 'path/to/db')
+```
+
+
+see [EmbeddedHasSession](https://github.com/neo4jrb/neo4j-core/blob/master/lib/neo4j-embedded/embedded_ha_session.rb)
+
+
 ## Neo4j-core API, v3.0
 
 ### API Documentation
