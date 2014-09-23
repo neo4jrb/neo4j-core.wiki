@@ -73,8 +73,9 @@ see [EmbeddedHasSession](https://github.com/neo4jrb/neo4j-core/blob/master/lib/n
 
 ### API Documentation
 * [Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Node.html)
+
 * [Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Relationship.html)
-* [Neo4j::Session](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Session.html)
+* [Neo4j::Session](https://github.com/neo4jrb/neo4j-core/wiki/Session)
 * [Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Label.html)
 * [Neo4j::Transaction](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
 * [Neo4j::Query](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html)
