@@ -72,13 +72,12 @@ see [EmbeddedHasSession](https://github.com/neo4jrb/neo4j-core/blob/master/lib/n
 ## Neo4j-core API, v3.0
 
 ### API Documentation
-* [Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Node.html)
-
-* [Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Relationship.html)
+* [Neo4j::Node](https://github.com/neo4jrb/neo4j-core/wiki/Node)
+* [Neo4j::Relationship](https://github.com/neo4jrb/neo4j-core/wiki/Relationship)
 * [Neo4j::Session](https://github.com/neo4jrb/neo4j-core/wiki/Session)
-* [Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Label.html)
-* [Neo4j::Transaction](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
-* [Neo4j::Query](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Core/Query.html)
+* [Neo4j::Label](https://github.com/neo4jrb/neo4j-core/wiki/Label-Index)
+* [Neo4j::Transaction](https://github.com/neo4jrb/neo4j-core/wiki/Transaction)
+* [Neo4j::Query](https://github.com/neo4jrb/neo4j-core/wiki/Queries)
 
 See also [Neo4j Docs](http://docs.neo4j.org/)
 
