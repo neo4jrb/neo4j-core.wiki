@@ -3,6 +3,19 @@
 * [Neo4j::Session#query](http://neo4jrb.github.io/neo4j-core/doc/Neo4j/Session#query-instance_method)
 * [Neo4j::Query](http://neo4jrb.github.io/neo4j-core/doc/Neo4j/Core/Query.html)
 
+### Query with Strings
+
+Example
+
+```ruby
+n = Neo4j::Session.current.query("MATCH (n) WHERE ID(n) = #{n.neo_id} RETURN n").first.n
+```
+
+with params:
+
+```ruby
+n = Neo4j::Session.current.query("MATCH (n) WHERE ID(n) = {foobar} RETURN n", foobar: n.neo_id).first.n
+```
 
 ### Cypher DSL API
 
