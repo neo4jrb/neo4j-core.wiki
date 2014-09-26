@@ -8,13 +8,13 @@
 Example
 
 ```ruby
-n = Neo4j::Session.current.query("MATCH (n) WHERE ID(n) = #{n.neo_id} RETURN n").first.n
+n = Neo4j::Session.query("MATCH (n) WHERE ID(n) = #{n.neo_id} RETURN n").first.n
 ```
 
 with params:
 
 ```ruby
-n = Neo4j::Session.current.query("MATCH (n) WHERE ID(n) = {foobar} RETURN n", foobar: n.neo_id).first.n
+n = Neo4j::Session.query("MATCH (n) WHERE ID(n) = {foobar} RETURN n", foobar: n.neo_id).first.n
 ```
 
 ### Cypher DSL API
