@@ -26,8 +26,12 @@ Example, Basic Authentication:
   Neo4j::Session.open(:server_db, 'http://my.server', basic_auth: { username: 'username', password: 'password'})
 ```
 
-The last option hash is passed on to HTTParty. See here for more available options:
-http://rdoc.info/github/jnunemaker/httparty/HTTParty/ClassMethods
+HTTP(S) connections are handled using the [Faraday gem](https://github.com/lostisland/faraday). You can send options to its initialization method with an `initialize` key.
+
+```ruby
+Neo4j::Session.open(:server_db, 'http://my.server', basic_auth: { username: 'username', password: 'password'}, initialize: { ssl: { verify: true }})
+```
+See Faraday's documentation for more info about this.
 
 ### Embedded Session
 
