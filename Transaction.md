@@ -31,6 +31,19 @@ end
 
 ```
 
+Alternatively, you can start a transaction by calling `Neo4j::Transaction.new`. Be aware that if you do this, it will not close automatically and will not catch errors, so you will need to handle this manually. This is useful if you want to rescue a specific error and have additional logic to be performed in the event of a failure.
+
+```ruby
+begin
+  tx = Neo4j::Transaction.new
+  # your code
+rescue MyErrorClass
+  tx.failure # if you so desire
+ensure
+  tx.close
+end
+```
+
 ### Limitations
 
 * ~~The query api (example `Neo4j::Session.query`, `Person.where`, or `a_person.friends`) can only return properties because limitations in the Neo4j Server Rest API. However, this works in the embedded db, see [issue 440](https://github.com/andreasronge/neo4j/issues/440)~~ Corrected with release 3.0.1. Neo4j-core has full support for the transactional endpoint.
