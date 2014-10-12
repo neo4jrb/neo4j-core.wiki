@@ -38,7 +38,7 @@ begin
   tx = Neo4j::Transaction.new
   # your code
 rescue MyErrorClass
-  tx.failure # if you so desire
+  tx.failure
 ensure
   tx.close
 end
