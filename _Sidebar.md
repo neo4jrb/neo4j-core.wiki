@@ -6,6 +6,7 @@
 * [[Relationship]]
 * [[Node]]
 * [[Queries]]
+* [[Finding in batches]]
 * [[Transaction]]
 
 # Contribute
