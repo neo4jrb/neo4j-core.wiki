@@ -3,7 +3,7 @@
 ### API
 
 
-[Neo4j::Node](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Node.html)
+[Neo4j::Node](http://neo4jrb.github.io/neo4j-core/doc/Neo4j/Node.html)
 
 
 ### Examples
