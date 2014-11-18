@@ -12,7 +12,7 @@ Example, create a node with one property (`name` = `andreas`) with two labels `r
 
 ```ruby
   node = Neo4j::Node.create({name: 'andreas'}, :red, :green)
-  puts "Created node #{node[:name]} with labels #{node.labels.map(&:name).join(', ')}"
+  puts "Created node #{node[:name]} with labels #{node.labels.join(', ')}"
 ```
 
 Setting properties
