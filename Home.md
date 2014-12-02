@@ -62,7 +62,7 @@ Then
 
 require 'neo4j-embedded/embedded_has_session'
 
-session = Neo4j:Session.open(:ha_db, 'path/to/db')
+session = Neo4j::Session.open(:ha_db, 'path/to/db')
 ```
 
 
