@@ -82,4 +82,8 @@ session = Neo4j::Session.named :test # Returns the session named :test.
 session = Neo4j::Session.current # Returns the session named :test, because the 'default' flag was set to true.
 ```
 
+### Neo4j 2.2 Authentication
 
+Starting with Neo4j 2.2, the database provides basic authentication using tokens. The gem supports it starting with v3.1.0. Create a new session as you would otherwise and use the database username and password as basic authentication parameters. The gem will detect that the server expects credentials and a token, will see your username/password, and configure the session.
+
+The fundamentals of the Authentication API Endpoint are accessible from the `Neo4j::Server::CypherAuthentication` class. See specs at https://github.com/neo4jrb/neo4j-core/blob/master/spec/neo4j-server/e2e/cypher_authentication_spec.rb for a demonstration or [YARD](http://www.rubydoc.info/gems/neo4j-core/3.1.0/Neo4j/Server/CypherAuthentication).
