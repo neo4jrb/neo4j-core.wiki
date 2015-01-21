@@ -31,7 +31,7 @@ You need to install the Neo4j server. This can be done by using a Rake task.
 
 Install the gem:
 ```
-gem install neo4j-core --pre
+gem install neo4j-core
 ```
 
 Create a Rakefile with the following content:
@@ -42,7 +42,7 @@ load 'neo4j/tasks/neo4j_server.rake'
 
 Install and start neo4j by typing:
 ```
-rake neo4j:install[community-2.1.3]
+rake neo4j:install[community-2.2.0-M02]
 rake neo4j:start
 ```
 
