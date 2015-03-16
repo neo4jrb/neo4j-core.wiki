@@ -68,18 +68,26 @@ For example create a node with a different session:
 my_session = Neo4j::Session.create_session(:server_db, "http://localhost:7474")
 Neo4j::Node.create(name: 'kalle', my_session)
 ```
+When using the Neo4j Server: `:server_db`, multiple sessions are supported.
 
-When using the Neo4j Server: `:server_db`, multiple sessions are supported. They
-can be created using the open_named method. This method takes two extra parameters,
-the second parameter is the session name, and the third parameter is whether the new session should over-ride
-the default session (becoming the session returned by calling `Neo4j::Session.current`).
-Valid options are true (always become current), false (never become current) and nil (become current if no
-existing current session).
+#### Neo4j-core v3 and v4
+
+The `open_named` method controls named sessions. This method takes two extra parameters,
+the second parameter is the session name, and the third parameter is whether the new session should over-ride the default session (becoming the session returned by calling `Neo4j::Session.current`).
+Valid options are true (always become current), false (never become current) and nil (become current if no existing current session).
 
 ```ruby
 Neo4j::Session.open_named(:server_db, :test, true, "https://localhost:7474")
 session = Neo4j::Session.named :test # Returns the session named :test.
 session = Neo4j::Session.current # Returns the session named :test, because the 'default' flag was set to true.
+```
+
+#### Neo4j-core v5 (as of 3/16/2015)
+
+The `open_named` method has been removed, you can now create named sessions using `Neo4j::Session.open`. Use the `name` and `default` keys to control this behavior.
+
+```
+Neo4j::Session.open(:server_db, 'http://localhost:7474', name: :test, default: true)
 ```
 
 ### Neo4j 2.2 Authentication
