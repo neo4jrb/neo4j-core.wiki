@@ -90,3 +90,24 @@ Finding nodes by label:
   # which labels does a node have ?
   node.labels # [:red]
 ```
+
+### Index and Constraint Maintenance
+
+`Neo4j::Label` includes six class methods that assist with maintenance of indexes and constraints. Non-constraint index operations typically include constraints because Neo4j does not differentiate between the two. A constraint is an index but an index is not a constraint.
+
+```
+# Return all indexes, including constraints
+Neo4j::Label.indexes
+# Return all constraints
+Neo4j::Label.constraints
+
+# Drop all non-constraint indexes
+Neo4j::Label.drop_all_indexes
+# Drop all constraints
+Neo4j::Label.drop_all_constraints
+
+# Boolean indicating presence of an index or constraint
+Neo4j::Label.index?('Label', 'property')
+# Boolean indicating presence of a constraint
+Noej4::Label.constraint?('Label', 'property')
+```
