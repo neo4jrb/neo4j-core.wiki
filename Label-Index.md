@@ -93,7 +93,7 @@ Finding nodes by label:
 
 ### Index and Constraint Maintenance
 
-`Neo4j::Label` includes six class methods that assist with maintenance of indexes and constraints. Non-constraint index operations typically include constraints because Neo4j does not differentiate between the two. A constraint is an index but an index is not a constraint.
+`Neo4j::Label` includes six class methods that assist with maintenance of indexes and constraints. Non-constraint index operations typically include constraints because Neo4j does not differentiate between the two. A constraint is an index but an index is not necessarily a constraint.
 
 ```
 # Return all indexes, including constraints
