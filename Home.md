@@ -62,7 +62,7 @@ Then
 
 ```ruby
 
-require 'neo4j-embedded/embedded_has_session'
+require 'neo4j-embedded/embedded_ha_session'
 
 session = Neo4j::Session.open(:ha_db, 'path/to/db')
 ```
