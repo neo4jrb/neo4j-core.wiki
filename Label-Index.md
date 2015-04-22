@@ -109,5 +109,5 @@ Neo4j::Label.drop_all_constraints
 # Boolean indicating presence of an index or constraint
 Neo4j::Label.index?('Label', 'property')
 # Boolean indicating presence of a constraint
-Noej4::Label.constraint?('Label', 'property')
+Neo4j::Label.constraint?('Label', 'property')
 ```
