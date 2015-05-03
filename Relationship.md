@@ -51,8 +51,8 @@ Returns nodes instead of relationships
 
 ```ruby
 # same parameters as rels method
-n1.nodes(dir: outgoing)
-n1.node(dir: outgoing)
+n1.nodes(dir: :outgoing)
+n1.node(dir: :outgoing)
 ```
 
 
