@@ -2,8 +2,8 @@
 
 ### API
 
-* [Neo4j::Transaction class](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction.html)
-* [Neo4j::Transaction instance](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Transaction/Instance.html)
+* [Neo4j::Transaction class](http://neo4jrb.github.io/neo4j-core/doc/Neo4j/Transaction.html)
+* [Neo4j::Transaction instance](http://neo4jrb.github.io/neo4j-core/doc/Neo4j/Transaction/Instance.html)
 
 
 ### Examples
