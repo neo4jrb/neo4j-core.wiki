@@ -3,7 +3,7 @@
 
 ### API
 
-[Neo4j::Relationship](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Relationship.html)
+[Neo4j::Relationship](http://neo4jrb.io/neo4j-core/doc/Neo4j/Relationship.html)
 
 
 ### Examples
