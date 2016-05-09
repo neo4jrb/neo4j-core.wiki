@@ -39,7 +39,7 @@ gem install neo4j-core
 Create a Rakefile with the following content:
 
 ```
-load 'neo4j/tasks/neo4j_server.rake'
+load 'neo4j/rake_tasks/neo4j_server.rake'
 ```
 
 Install and start neo4j by typing:
