@@ -1,3 +1,5 @@
+**WARNING:** Much of the information in this wiki is out of day.  We are in the process of moving things to [readthedocs](http://neo4jrb.readthedocs.io)
+
 # Neo4j-core v3.0 and v4.0 [![Code Climate](https://codeclimate.com/github/andreasronge/neo4j-core.png)](https://codeclimate.com/github/andreasronge/neo4j-core) [![Build Status](https://travis-ci.org/neo4jrb/neo4j-core.png)](https://travis-ci.org/neo4jrb/neo4j-core)
 
 A simple Ruby wrapper around the Neo4j graph database that works with the server and embedded Neo4j API.
