@@ -3,7 +3,7 @@
 
 ### API
 
-[Neo4j::Label](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Label.html)
+[Neo4j::Label](http://neo4jrb.io/neo4j-core/doc/Neo4j/Label.html)
 
 ### Examples
 
