@@ -2,7 +2,7 @@
 
 ### API
 
-* [Neo4j::Session](http://andreasronge.github.io/neo4j-core/doc/Neo4j/Session.html)
+* [Neo4j::Session](http://neo4jrb.io/neo4j-core/doc/Neo4j/Session.html)
 
 ### Embedded or Server sessions
 
